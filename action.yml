@@ -1,0 +1,32 @@
+name: "Djong Security & Zero-Dep Audit"
+description: "Zero-dependency security scanner for hardcoded secrets, SSRF metadata risks, dangerous sinks, and external dependency counts."
+author: "sahabatservice"
+branding:
+  icon: "shield"
+  color: "blue"
+
+inputs:
+  path:
+    description: "Directory to scan relative to repository root"
+    required: false
+    default: "."
+  fail-on-secrets:
+    description: "Fail the workflow if hardcoded secrets or private keys are detected"
+    required: false
+    default: "true"
+  max-dependencies:
+    description: "Optional maximum allowed external dependencies (-1 disables limit)"
+    required: false
+    default: "-1"
+
+outputs:
+  secrets-found:
+    description: "Number of potential hardcoded secrets detected"
+  warnings-found:
+    description: "Number of security warnings (SSRF metadata or dangerous sinks)"
+  dependency-count:
+    description: "Total external dependencies detected across project manifests"
+
+runs:
+  using: "node20"
+  main: "index.js"

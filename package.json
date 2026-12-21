@@ -1,0 +1,10 @@
+{
+  "name": "djong-security-action",
+  "version": "0.1.0",
+  "type": "module",
+  "description": "Zero-dependency GitHub Action for scanning secrets, SSRF metadata literals, dangerous sinks, and dependency counts.",
+  "license": "MIT",
+  "scripts": {
+    "test": "node --test tests/*.test.js"
+  }
+}
