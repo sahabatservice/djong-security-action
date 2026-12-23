@@ -124,6 +124,9 @@ export function countDependencies(rootDir) {
  * @param {string} rootDir
  */
 export function scanDirectory(rootDir) {
+  if (typeof rootDir !== 'string' || !rootDir.trim() || rootDir.includes('\0')) {
+    throw new Error('Invalid scan directory path.');
+  }
   const absRoot = path.resolve(rootDir);
   const files = walkFiles(absRoot);
   const secrets = [];
@@ -204,11 +207,12 @@ if (isMain) {
   console.log(`[djong-security-action] Scanned ${result.scannedFiles} files`);
   console.log(`[djong-security-action] Secrets: ${result.secrets.length}, Warnings: ${result.warnings.length}, Dependencies: ${result.deps.total}`);
 
+  const escapeAnnotation = (val) => String(val).replace(/%/g, '%25').replace(/\r/g, '%0D').replace(/\n/g, '%0A');
   for (const s of result.secrets) {
-    console.log(`::error file=${s.file},line=${s.line}::${s.label} (${s.rule})`);
+    console.log(`::error file=${escapeAnnotation(s.file)},line=${s.line}::${escapeAnnotation(s.label)} (${escapeAnnotation(s.rule)})`);
   }
   for (const w of result.warnings) {
-    console.log(`::warning file=${w.file},line=${w.line}::${w.label} (${w.rule})`);
+    console.log(`::warning file=${escapeAnnotation(w.file)},line=${w.line}::${escapeAnnotation(w.label)} (${escapeAnnotation(w.rule)})`);
   }
 
   if (failOnSecrets && result.secrets.length > 0) {
