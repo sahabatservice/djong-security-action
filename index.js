@@ -161,6 +161,11 @@ export function scanDirectory(rootDir) {
   return { scannedFiles: files.length, secrets, warnings, deps };
 }
 
+/**
+ * Writes audit metrics to GitHub Actions step outputs (`GITHUB_OUTPUT`) and job summary (`GITHUB_STEP_SUMMARY`) when present.
+ *
+ * @param {{ scannedFiles: number, secrets: Array<object>, warnings: Array<object>, deps: { total: number } }} result - Repository scan result.
+ */
 function writeGitHubOutputs(result) {
   const outPath = process.env.GITHUB_OUTPUT;
   if (outPath) {
