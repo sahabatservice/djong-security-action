@@ -1,5 +1,6 @@
 <div align="center">
   <h1>Djong Security &amp; Zero-Dep Audit</h1>
+  <a href="https://github.com/marketplace/actions/djong-security-zero-dep-audit"><img src="https://img.shields.io/badge/GitHub%20Marketplace-v0.1.1-24292F?style=flat-square&logo=github" alt="GitHub Marketplace" /></a>
   <a href="https://github.com/sahabatservice/djong-security-action/actions/workflows/ci.yml"><img src="https://github.com/sahabatservice/djong-security-action/actions/workflows/ci.yml/badge.svg" alt="CI" /></a>
   <img src="https://img.shields.io/badge/Dependencies-0-16a34a?style=flat-square" alt="Zero Dependencies" />
   <img src="https://img.shields.io/badge/License-MIT-334155?style=flat-square" alt="MIT License" />
@@ -32,7 +33,7 @@ jobs:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
-      - uses: sahabatservice/djong-security-action@v0.1.0
+      - uses: sahabatservice/djong-security-action@v0.1.1
         with:
           path: "."
           fail-on-secrets: "true"
